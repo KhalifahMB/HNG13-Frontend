@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Profile Card — Muhammad Ahmad El-kufahn</title>
+		<link rel="stylesheet" href="css/styles.css" />
+	</head>
+	<body>
+		<main class="profile-wrap" aria-label="Profile example">
+			<article
+				data-testid="test-profile-card"
+				aria-labelledby="profile-name"
+			>
+				<figure class="avatar" aria-hidden="false">
+					<img
+						src="https://pbs.twimg.com/profile_images/1669859185880625154/Uu2e8zcL_400x400.jpg"
+						alt="Avatar for Muhammad Ahmad El-kufahn"
+						data-testid="test-user-avatar"
+						width="128"
+						height="128"
+					/>
+					<figcaption class="sr-only">User avatar</figcaption>
+				</figure>
+
+				<div class="content">
+					<header class="profile-head">
+						<div class="head-left" role="heading" aria-level="2">
+							<h2 id="profile-name" data-testid="test-user-name">
+								Muhammad Ahmad El-kufahn
+							</h2>
+							<p data-testid="test-user-bio">
+								Full-stack developer and data enthusiast passionate
+								about building intelligent, user-centered digital
+								solutions. Skilled in Python, Django, front-end
+								development, and data-driven design — currently
+								exploring AI-powered product experiences.
+							</p>
+						</div>
+
+						<div class="time-stamp" aria-hidden="false">
+							<span
+								id="time-label"
+								class="truncate-ellipsis"
+								aria-label="Current time in milliseconds"
+								><strong>Now:</strong></span
+							>
+							<span
+								id="time-value"
+								data-testid="test-user-time"
+								aria-live="polite"
+								>0</span
+							>
+						</div>
+					</header>
+
+					<nav class="social" aria-label="Social links">
+						<ul data-testid="test-user-social-links" aria-hidden="false">
+							<li>
+								<a
+									href="https://x.com/KhalifahMB"
+									target="_blank"
+									rel="noopener noreferrer"
+									data-testid="test-user-social-twitter"
+									aria-label="Open X (formerly Twitter) profile in a new tab"
+								>
+									X (Twitter)
+									<span aria-hidden="true">↗</span>
+								</a>
+							</li>
+							<li>
+								<a
+									href="https://github.com/KhalifahMB"
+									target="_blank"
+									rel="noopener noreferrer"
+									data-testid="test-user-social-github"
+									aria-label="Open GitHub profile in a new tab"
+								>
+									GitHub
+									<span aria-hidden="true">↗</span>
+								</a>
+							</li>
+						</ul>
+					</nav>
+
+					<div
+						class="meta-grid"
+						role="region"
+						aria-label="User interests and dislikes"
+					>
+						<section class="meta" aria-labelledby="hobbies-title">
+							<h3 id="hobbies-title">Hobbies</h3>
+							<ul
+								class="meta-list"
+								data-testid="test-user-hobbies"
+								aria-label="List of hobbies"
+							>
+								<li>Coding</li>
+								<li>UI/UX Design</li>
+								<li>Reading</li>
+								<li>Exploring AI tools</li>
+							</ul>
+						</section>
+
+						<section class="meta" aria-labelledby="dislikes-title">
+							<h3 id="dislikes-title">Dislikes</h3>
+							<ul
+								class="meta-list"
+								data-testid="test-user-dislikes"
+								aria-label="List of dislikes"
+							>
+								<li>Cluttered interfaces</li>
+								<li>Slow performance</li>
+								<li>Poor documentation</li>
+							</ul>
+						</section>
+					</div>
+				</div>
+			</article>
+		</main>
+
+		<script src="js/script.js" defer></script>
+	</body>
+</html>
