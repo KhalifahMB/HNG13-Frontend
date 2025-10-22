@@ -1,0 +1,239 @@
+:root {
+  --bg: #ffffff;
+  --card: #f8fafb;
+  --muted: #6b7280;
+  --accent: #0b7285;
+  --text: #0f172a;
+  --radius: 12px;
+  --gap: 16px;
+  color-scheme: light dark;
+}
+
+/* App Layout */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    --card: #071029;
+    --muted: #94a3b8;
+    --accent: #4fd1c5;
+    --text: #e6eef6;
+  }
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial;
+  background: linear-gradient(
+    180deg,
+    var(--bg),
+    color-mix(in srgb, var(--bg) 90%, transparent)
+  );
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Card container */
+.profile-wrap {
+  max-width: 920px;
+  margin: 32px auto;
+  padding: 16px;
+}
+
+article[data-testid="test-profile-card"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.08);
+  border: 1px solid color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+/* Desktop layout: avatar left, info right */
+@media (min-width: 720px) {
+  article[data-testid="test-profile-card"] {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    align-items: start;
+    gap: 40px;
+  }
+}
+
+/* Figure / avatar */
+figure.avatar {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+figure.avatar img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 6px 14px rgba(2, 6, 23, 0.12);
+  border: 2px solid color-mix(in srgb, var(--text) 6%, transparent);
+}
+figure.avatar figcaption {
+  display: none;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* Header: name & time */
+header.profile-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+h2[data-testid="test-user-name"] {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+/* Bio */
+p[data-testid="test-user-bio"] {
+  margin: 8px 0 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 60ch;
+  word-break: break-word;
+}
+
+/* Social links */
+nav.social {
+  margin-top: 12px;
+}
+nav.social ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+nav.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  padding: 8px 10px;
+  background: transparent;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+}
+nav.social a:focus,
+nav.social a:hover {
+  outline: none;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+/* Sections: hobbies & dislikes */
+.meta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (min-width: 520px) {
+  .meta-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+section.meta {
+  background: transparent;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px dashed color-mix(in srgb, var(--text) 4%, transparent);
+}
+section.meta h3 {
+  margin: 0 0 8px 0;
+  font-size: 0.95rem;
+}
+ul.meta-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+ul.meta-list li {
+  background: color-mix(in srgb, var(--text) 3%, transparent);
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  color: var(--text);
+  max-width: 100%;
+  word-break: break-word;
+}
+
+/* Time display small stamp */
+.time-stamp {
+  color: var(--muted);
+  font-size: 0.85rem;
+  min-width: fit-content;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Focus-visible for keyboard users */
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Utility: responsive stacking of header content */
+.head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Make sure long text doesn't break layout */
+.truncate-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Small screens adjustments */
+@media (max-width: 419px) {
+  figure.avatar img {
+    width: 96px;
+    height: 96px;
+  }
+  h2[data-testid="test-user-name"] {
+    font-size: 1.05rem;
+  }
+}
